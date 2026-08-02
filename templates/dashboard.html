@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel · Auto-resposta do Messenger</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-brand">
+      <svg class="bubble-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 2C11.85 2 2 11.1 2 22.6c0 6.34 3.02 12.01 7.75 15.85.4.32.65.8.66 1.32l.13 4.3a1.75 1.75 0 0 0 2.46 1.55l4.8-2.12c.4-.18.86-.21 1.29-.1 1.6.43 3.3.66 5.01.66C36.15 44.06 46 34.96 46 23.46 46 11.96 36.15 2 24 2Z" fill="#fff" fill-opacity="0.18"/>
+        <path d="M12 27.5 20.4 18.6a2.2 2.2 0 0 1 3.1-.16l5.1 4.4c.5.44 1.25.44 1.75 0L38.5 15l-8.4 8.9a2.2 2.2 0 0 1-3.1.16l-5.1-4.4a1.25 1.25 0 0 0-1.75 0L12 27.5Z" fill="#fff"/>
+      </svg>
+      <div>
+        <h1>Auto-resposta do Messenger</h1>
+        <span class="subtitle">Gerencie as páginas monitoradas</span>
+      </div>
+    </div>
+    <a href="{{ url_for('logout') }}" class="logout-link">Sair</a>
+  </div>
+
+  <main>
+    <!-- Mensagem padrão -->
+    <section class="card">
+      <h2>Mensagem padrão</h2>
+      <p class="hint">Enviada automaticamente para qualquer página que não tenha uma mensagem própria configurada.</p>
+      <textarea id="default-message-input" rows="3"></textarea>
+      <div class="card-actions">
+        <button class="btn btn-secondary" id="save-default-btn">Salvar mensagem padrão</button>
+      </div>
+    </section>
+
+    <!-- Lista de páginas -->
+    <section>
+      <div class="section-header">
+        <h2>Suas páginas</h2>
+        <button class="btn btn-primary" id="new-page-btn" style="width:auto;">+ Nova página</button>
+      </div>
+
+      <div id="pages-list"></div>
+
+      <div id="empty-state" class="empty-state" style="display:none;">
+        <svg class="bubble-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 2C11.85 2 2 11.1 2 22.6c0 6.34 3.02 12.01 7.75 15.85.4.32.65.8.66 1.32l.13 4.3a1.75 1.75 0 0 0 2.46 1.55l4.8-2.12c.4-.18.86-.21 1.29-.1 1.6.43 3.3.66 5.01.66C36.15 44.06 46 34.96 46 23.46 46 11.96 36.15 2 24 2Z" fill="#a033ff"/>
+        </svg>
+        <p>Nenhuma página cadastrada ainda.<br>Clique em <strong>+ Nova página</strong> para começar.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de adicionar/editar página -->
+  <div class="modal-overlay hidden" id="page-modal-overlay">
+    <div class="modal">
+      <h2 id="modal-title">Nova página</h2>
+      <p class="hint">Cole os dados da Página do Facebook conectada no seu App da Meta.</p>
+
+      <form id="page-form">
+        <input type="hidden" id="edit-page-id">
+
+        <div class="field">
+          <label for="apelido-input">Apelido da página</label>
+          <input type="text" id="apelido-input" placeholder="Ex.: Loja Centro, Suporte, etc.">
+        </div>
+
+        <div class="field">
+          <label for="page-id-input">Page ID</label>
+          <input type="text" id="page-id-input" placeholder="Ex.: 111111111111111">
+        </div>
+
+        <div class="field">
+          <label for="token-input">Page Access Token</label>
+          <div class="token-input-wrap">
+            <input type="password" id="token-input" placeholder="Cole o token da página">
+            <button type="button" class="token-toggle" id="token-toggle">mostrar</button>
+          </div>
+          <div class="helper" id="token-helper" style="display:none;">Deixe em branco para manter o token atual.</div>
+        </div>
+
+        <div class="field">
+          <label for="message-input">Mensagem personalizada (opcional)</label>
+          <textarea id="message-input" rows="3" placeholder="Deixe em branco para usar a mensagem padrão"></textarea>
+          <div class="preview-wrap">
+            <div class="preview-label">Pré-visualização:</div>
+            <div class="chat-bubble" id="message-preview"></div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancelar</button>
+          <button type="submit" class="btn btn-primary" style="width:auto;">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

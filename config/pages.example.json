@@ -1,0 +1,14 @@
+[
+  {
+    "page_id": "111111111111111",
+    "apelido": "Loja Centro",
+    "access_token": "COLE_AQUI_O_PAGE_ACCESS_TOKEN_DA_PAGINA_1",
+    "message": null
+  },
+  {
+    "page_id": "222222222222222",
+    "apelido": "Suporte",
+    "access_token": "COLE_AQUI_O_PAGE_ACCESS_TOKEN_DA_PAGINA_2",
+    "message": "Olá! Obrigado por chamar a Loja X. Já já um atendente responde por aqui. 😊"
+  }
+]

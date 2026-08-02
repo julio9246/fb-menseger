@@ -1,0 +1,7 @@
+.env
+config/pages.json
+config/settings.json
+__pycache__/
+*.pyc
+.venv/
+.claude/
